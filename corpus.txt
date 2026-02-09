@@ -1,0 +1,5 @@
+Tokenization is the hidden cost center of LLMs.
+LLMs aren’t magic—they’re statistics at scale.
+भारत एक विविधताओं से भरा देश है।
+for(int i=0; i<n; i++) { sum += arr[i]; }
+def tokenize(text): return text.split()

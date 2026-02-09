@@ -1,0 +1,108 @@
+Google Gemini uses a subword-based tokenizer, widely believed to be a variant of SentencePiece (Unigram / BPE-style), operating over Unicode text.
+
+SentencePiece-family tokenizer, optimized and customized for Gemini-scale multimodal models.
+
+What tokenizer Gemini actually uses (practical truth)
+
+Google has historically standardized on SentencePiece across:
+BERT
+T5
+PaLM
+LaMDA
+And now Gemini
+
+Key characteristics:
+Subword tokenization (not word-level, not character-level)
+Language-agnostic (no whitespace dependency)
+Unicode-native
+Deterministic encoding
+Optimized for multilingual + code-heavy workloads
+
+This matters because Gemini is designed to dominate:
+Natural language
+Programming languages
+Math
+Multimodal inputs (text paired with vision/audio)
+
+Google does not publicly reveal:
+Exact vocab size
+
+People who skip this end up:
+Misreading token limits
+Misjudging cost
+Writing brittle prompt pipelines
+Comparing models incorrectly
+
+
+| Dimension               | Gemini (SentencePiece-style)       | GPT (tiktoken, BPE)    |
+| ----------------------- | ---------------------------------- | ---------------------- |
+| Tokenizer family        | SentencePiece (Unigram/BPE hybrid) | Byte Pair Encoding     |
+| Whitespace handling     | Explicit symbol (`▁`)              | Implicit via merges    |
+| Language bias           | None                               | English-leaning        |
+| Multilingual robustness | Very high                          | High, but uneven       |
+| Code tokenization       | Clean, predictable                 | Efficient but quirky   |
+| Emoji / Unicode         | Native                             | Byte-based fallback    |
+| Determinism             | Fully deterministic                | Fully deterministic    |
+| Design intent           | Global + multimodal                | Text + code efficiency |
+
+
+-----------------------------------------
+
+
+Designing a tokenizer strategy for your own LLM:-
+
+Tokenizer decisions lock in:
+Cost per request
+Latency
+Multilingual reach
+Prompt brittleness
+Fine-tuning stability
+
+---------------------------------------------
+
+If you want GPT-like efficiency
+
+✅ BPE (tiktoken-style)
+
+Use when:
+English + code dominant
+Commercial inference costs matter
+You control input distribution
+
+Tradeoff:
+Language bias
+Weird edge cases
+
+------------------------------------------------
+
+| Vocab Size | Reality                     |
+| ---------- | --------------------------- |
+| 16k        | Too small, brittle          |
+| 32k        | Minimum viable              |
+| 50k        | Sweet spot                  |
+| 100k+      | Only if multilingual + code |
+
+
+Rule of thumb:
+
+Bigger vocab = fewer tokens
+Smaller vocab = better generalization
+
+Pick one pain, not both.
+
+
+
+----------------------------------------------------
+
+
+Train tokenizer on raw data
+
+No cleanup.
+No lowercasing.
+No “helpful” normalization.
+
+Why?
+Because the model learns reality, not your preferences.
+
+Clean data lies.
+Raw data tells the truth.

@@ -106,3 +106,88 @@ Because the model learns reality, not your preferences.
 
 Clean data lies.
 Raw data tells the truth.
+
+-----------------------------------------------------
+
+Multilingual systems are designed to handle multiple, distinct languages (e.g., English, Hindi, Tamil) by often explicitly modeling or training on each language individually, sometimes requiring language-specific information.
+
+Language-Independent (Agnostic) approaches strive to work across languages without needing language-specific rules, often by mapping different languages to a shared, unified representation or "writing system". 
+
+
+Contextual Applications
+    ASR (Automatic Speech Recognition): Language-agnostic modeling uses transliteration to map multiple languages to a single, shared writing system, improving accuracy.
+
+    Information Extraction (IE): Language-independent models are used to extract information from documents in multiple languages without needing full machine translation, often by creating a language-independent representation of concepts.
+    
+    Sentence Embedding: Truly language-agnostic models, like LASER, place semantically similar sentences close together in an embedding space, regardless of the language, which is crucial for cross-lingual tasks. 
+
+Use Cases:
+    Multilingual: Best for applications where high performance in a fixed set of languages is required.
+    
+    Language-Independent: Best for multilingual societies (e.g., India) where multiple languages are used simultaneously, or for systems that need to handle unknown languages
+
+------------------------------------------------------------
+
+SentencePiece is a tokenizer used to convert text into subword units,
+while 
+Sentence-Transformers is a library used to generate dense vector representations (embeddings) of entire sentences or paragraphs. 
+
+| Feature | SentencePiece | Sentence-Transformers (SBERT) |
+| :--- | :--- | :--- |
+| **Primary Function** | Tokenization (Text &rarr; IDs) | Embedding Generation (Text &rarr; Vector) |
+| **Input/Output** | Raw Text &rarr; Subword Units/IDs | Text &rarr; 768-dim Vector (typical) |
+| **Type of Tool** | Preprocessing/Tokenization Library | Deep Learning Framework (Python) |
+| **Algorithm** | BPE, Unigram | BERT, RoBERTa, DistilBERT, etc. |
+| **Language Support** | Language-independent (handles raw text) | Multilingual (via multilingual models) |
+| **Key Use Case** | Preparing text for LLMs/NMT (e.g., T5, XLNet) | Semantic Search, Similarity, Clustering |
+
+SentencePiece is an unsupervised text tokenizer and detokenizer. It is specifically designed for neural network-based text generation systems (like NMT) where the vocabulary is trained on raw text, treating spaces as normal characters.
+
+Sentence-Transformers (often SBERT) is a Python library that utilizes Siamese transformer networks to derive semantically meaningful sentence embeddings. It is designed to map similar sentences to the same vector space.It simplifies the process of using models like BERT to get a single vector representing a whole sentence. It includes pre-trained models for various tasks like clustering or semantic search.
+
+------------------------------------------------------------------
+
+More about Sentence-Transformer
+To turn a list of individual token vectors into a single sentence vector,
+Sentence Transformers (like SBERT) use a process called Pooling. 
+While a standard LLM processes each token independently in its final layer, a Sentence Transformer adds an extra step to aggregate them: 
+
+Common Pooling Strategies
+
+    Mean Pooling (The Standard): This is the most common method. It calculates the average of all token vectors in the sentence. If you have 10 tokens, it sums their vectors and divides by 10 to create one "average" representation.
+    
+    CLS Pooling: Many models (like BERT) add a special [CLS] token at the very beginning of every sentence. Because of the transformer's self-attention mechanism, this token "attends" to every other word in the sentence, essentially "absorbing" the entire context into its own vector.
+    
+    Max Pooling: This takes the maximum value across all token vectors for each dimension, highlighting the most "important" features found anywhere in the sentence. 
+
+Why this is necessary
+A sentence with 5 words produces 5 vectors, while a sentence with 20 words produces 20. To compare them (e.g., using cosine similarity for search), they must be converted into a fixed-size vector (usually 384, 768, or 1536 dimensions) regardless of how many words were in the original input. 
+
+see https://docs.google.com/spreadsheets/d/1Os_iFddi0iiaIbEJ4kjOqKa5OA6PiCRqmGarWkeZL3s/edit?gid=261692557#gid=261692557 for list of embedding models
+
+In terms of OpenAI and Google (Gemini), Sentence-Transformers (SBERT) acts as the open-source, free, run-it-yourself alternative to their paid embedding services.
+
+When you use OpenAI or Google for embeddings, you aren't using SBERT directly. You are using their proprietary "black box" models via an API.
+
+Performance (Context Window)
+
+    SBERT: Most standard models (like BERT) have a limit of 512 tokens (approx. 300-400 words). If your legal document is longer, you must chop it into chunks.
+
+    OpenAI/Google: Their modern embedding models can handle 8,191 tokens (OpenAI) or more. They can embed huge chunks of text in one go.
+
+Start with SBERT (all-MiniLM-L6-v2). It is free, runs fast on your Fedora laptop, and keeps your data local. It forces you to learn how "chunking" works (breaking long legal texts into smaller pieces), which is a vital skill for an AI Engineer.
+----------------------------------------------------------------
+
+How LLMs take input?
+
+Large Language Models (LLMs) take input as
+vectors, but the process starts by converting the input text into tokens. The tokens are then transformed into numerical vectors (known as embeddings) that the model can process through its neural network layers. 
+The Input Process
+The conversion from raw text to the numerical format understood by an LLM involves several steps:
+
+    Tokenization: The input text is first broken down into smaller units called tokens. A token can be a whole word, part of a word (subword), or even a single character or punctuation mark, depending on the model's specific tokenizer (e.g., Byte Pair Encoding).
+    Token ID Assignment: Each unique token in the model's vocabulary is assigned a unique numerical ID. This converts the language into a format the machine can handle.
+    Embedding: The token IDs are then converted into dense, high-dimensional vectors, known as embeddings. This is done through an embedding layer, which acts as a lookup table where each token ID corresponds to a specific vector of numbers.
+    Positional Encoding: To account for word order (which is crucial for understanding sentence structure), positional encodings are added to the token embeddings. The resulting vectors, which now contain both semantic meaning and positional information, are the final input that flows through the transformer layers of the LLM. 
+
+In essence, LLMs operate entirely on numerical data, using complex mathematical operations on vectors at every stage of their processing pipelines.

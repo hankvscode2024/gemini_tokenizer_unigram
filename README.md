@@ -1,4 +1,25 @@
-# Gemini-Style Tokenizer (SentencePiece)
+# Gemini-Style SentencePiece Tokenizer Lab
+
+**Resume-ready name:** Gemini‑Style SentencePiece Tokenizer Lab
+
+**Summary:**
+Built a lightweight, Gemini‑style tokenizer pipeline to learn, experiment, and validate subword tokenization behavior. The workflow trains a SentencePiece model on raw corpus data and inspects deterministic, Unicode‑native token splits optimized for multilingual and code‑heavy inputs.
+
+**Tech stack:**
+- Python
+- SentencePiece
+
+**Use case:**
+Design and evaluate a tokenizer for multilingual + code‑mixed text where whitespace is unreliable and tokenization must remain deterministic.
+
+**Strategy:**
+Train a subword model directly on raw text (no normalization) to preserve real‑world patterns, then validate token splits and cost sensitivity by varying vocab size and model type.
+
+**Workflow (linear flowchart):**
+Corpus (raw text) → SentencePiece training (Unigram/BPE) → Model + vocab artifacts → Tokenize sample inputs → Inspect token splits and limits
+
+**SentencePiece — what & why:**
+SentencePiece is a Unicode‑native subword tokenizer (Unigram/BPE) that treats whitespace as a symbol and avoids language‑specific rules. It’s chosen for deterministic behavior, multilingual robustness, and clean handling of code‑mixed text—aligning with Gemini‑style objectives.
 
 This folder contains a minimal Gemini-style tokenizer workflow using SentencePiece:
 

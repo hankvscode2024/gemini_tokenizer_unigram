@@ -1,6 +1,6 @@
 # Gemini-Style SentencePiece Tokenizer Lab
 
-**Resume-ready name:** Gemini‑Style SentencePiece Tokenizer Lab
+**About:** Gemini‑Style SentencePiece Tokenizer Lab
 
 **Summary:**
 Built a lightweight, Gemini‑style tokenizer pipeline to learn, experiment, and validate subword tokenization behavior. The workflow trains a SentencePiece model on raw corpus data and inspects deterministic, Unicode‑native token splits optimized for multilingual and code‑heavy inputs.
